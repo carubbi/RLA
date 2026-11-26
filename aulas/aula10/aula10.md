@@ -108,7 +108,7 @@ function inverterNoMesmoVetor(vetor: number[]): void {
     let temporaria: number;
 
     quantidade = vetor.length;
-    meio = parseInt(String(quantidade / 2));
+    meio = Math.trunc(quantidade / 2);
 
     for (i = 0; i < meio; i++) {
         temporaria = vetor[i];
@@ -161,7 +161,7 @@ function buscaBinaria(valores: number[], procurado: number): number {
     fim = valores.length - 1;
 
     while (inicio <= fim) {
-        meio = parseInt(String((inicio + fim) / 2));
+        meio = Math.trunc((inicio + fim) / 2);
 
         if (procurado === valores[meio]) {
             return meio;
