@@ -10,18 +10,17 @@ let i: number;
 let j: number;
 let indice: number;
 
-// Quantidade de linhas da matriz
-nLinhas = 3;
-
 // Inicializacao
+nLinhas = 3;
 matriz = [];
 indice = 0;
 
-// Entrada: um unico prompt le todos os elementos da matriz
 entrada = prompt("Digite todos os valores da matriz separados por espaco:"); // exemplo: 1 2 3 4 5 6 7 8 9
+
+// Processamento
 if (entrada !== null) {
     dados = entrada.split(" ");
-    nColunas = parseInt(String(dados.length / nLinhas));
+    nColunas = Math.trunc(dados.length / nLinhas);
 
     for (i = 0; i < nLinhas; i++) {
         matriz[i] = [];

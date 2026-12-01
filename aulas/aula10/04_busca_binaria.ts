@@ -10,7 +10,7 @@ function buscaBinaria(arr: number[], alvo: number): number {
     fim = arr.length - 1;
 
     while (inicio <= fim) {
-        meio = parseInt(String((inicio + fim) / 2));
+        meio = Math.trunc((inicio + fim) / 2);
 
         if (alvo === arr[meio]) {
             return meio;

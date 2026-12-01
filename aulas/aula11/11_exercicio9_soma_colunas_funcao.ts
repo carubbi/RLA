@@ -3,6 +3,7 @@
 // Gera uma matriz a partir de uma entrada textual.
 // A funcao recebe a entrada e a quantidade de linhas.
 function gerarMatriz(entrada: string, nLinhas: number): number[][] {
+    // Declaracao de variaveis
     let dados: string[];
     let matriz: number[][];
     let nColunas: number;
@@ -10,11 +11,13 @@ function gerarMatriz(entrada: string, nLinhas: number): number[][] {
     let j: number;
     let indice: number;
 
+    // Inicializacao
     dados = entrada.split(" ");
-    nColunas = parseInt(String(dados.length / nLinhas));
+    nColunas = Math.trunc(dados.length / nLinhas);
     matriz = [];
     indice = 0;
 
+    // Processamento
     for (i = 0; i < nLinhas; i++) {
         matriz[i] = [];
 
@@ -24,6 +27,7 @@ function gerarMatriz(entrada: string, nLinhas: number): number[][] {
         }
     }
 
+    // Saida
     return matriz;
 }
 
@@ -35,7 +39,7 @@ let somaColuna: number;
 let i: number;
 let j: number;
 
-// Entrada
+// Inicializacao
 entrada = prompt("Digite todos os valores da matriz separados por espaco:"); // exemplo: 1 2 3 4 5 6 7 8 9
 
 // Processamento
@@ -50,6 +54,7 @@ if (entrada !== null) {
             somaColuna = somaColuna + matriz[i][j];
         }
 
+        // Saida
         console.log("Soma da coluna " + j + ": " + somaColuna);
     }
 }

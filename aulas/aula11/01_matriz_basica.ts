@@ -3,22 +3,23 @@
 // Declaracao de variaveis
 let matriz: number[][];
 
-// Criacao da matriz
+// Inicializacao
 matriz = [
     [1, 2, 3],
     [4, 5, 6]
 ];
 
-// Acesso a elementos
+// Processamento e saida
 console.log("Elemento da linha 0, coluna 0:");
 console.log(matriz[0][0]);
 
 console.log("Elemento da linha 1, coluna 2:");
 console.log(matriz[1][2]);
 
-// Alteracao de uma posicao
+// Processamento
 matriz[1][2] = 9;
 
+// Saida
 console.log("Depois da alteracao:");
 console.log(matriz[1][2]);
 

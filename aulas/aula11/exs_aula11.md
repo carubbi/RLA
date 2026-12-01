@@ -21,7 +21,7 @@ Praticar o uso de matrizes `number[][]` em TypeScript usando:
 
 ## Orientação
 
-Resolva os exercícios usando o mesmo padrão didático da aula:
+Nos exercícios 1 a 9, siga o padrão de leitura e montagem usado na aula.
 
 - use `for`;
 - acesse posições por índice;
@@ -32,6 +32,9 @@ Resolva os exercícios usando o mesmo padrão didático da aula:
 - informe apenas `nLinhas` no código e deduza `nColunas` usando `dados.length / nLinhas`;
 - evite `map`, `filter`, `reduce`, `forEach` e `push`;
 - separe entrada, processamento e saída.
+
+Na indexação por cores e nos dois exercícios Beecrowd, use os dados
+definidos no código.
 
 ## 1. Criando e exibindo uma matriz 2x3
 
@@ -240,38 +243,19 @@ Solução de referência:
 
 ## 10. Exercício de indexação por cores
 
-Observe a figura:
+![Matriz 6 × 6 com posições destacadas em azul, vermelho, roxo e verde.](imgs/colorIndex.png)
 
-<img src="imgs/colorIndex.png" width="400">
-
-Leia todos os elementos da matriz 6x6 usando um único `prompt`.
-
-No código, use `nLinhas = 6` e deduza `nColunas`.
-
-Use a função `gerarMatriz(entrada, nLinhas)` para criar a matriz antes de acessar os elementos por cor.
-
-Para testar, use os valores da figura:
-
-```text
-0 1 2 3 4 5 10 11 12 13 14 15 20 21 22 23 24 25 30 31 32 33 34 35 40 41 42 43 44 45 50 51 52 53 54 55
-```
-
-Depois, leia com `prompt` o nome da cor desejada:
-
-```text
-azul
-vermelho
-roxo
-verde
-```
-
-Usando acesso por índice, exiba os elementos destacados pela cor digitada.
-
-A matriz esperada é:
+Use a matriz da figura, com os valores já definidos no código. Percorra
+as posições por índice para preencher as quatro estruturas de resposta
+na mesma execução. Guarde azuis, vermelhos e roxos em vetores `number[]`
+e preserve a forma do bloco verde em uma matriz `number[][]`. Ao final,
+exiba as quatro estruturas no console.
 
 ```typescript
+// Declaracao de variaveis
 let matriz: number[][];
 
+// Inicializacao
 matriz = [
     [0, 1, 2, 3, 4, 5],
     [10, 11, 12, 13, 14, 15],
@@ -284,175 +268,72 @@ matriz = [
 
 ### 10.1 Gerando a matriz por função
 
-Crie uma função para gerar a matriz da figura a partir de suas dimensões.
-
-A função deve receber:
-
-- `nLinhas`;
-- `nColunas`.
-
-Para cada posição, use:
-
-```typescript
-matriz[i][j] = i * 10 + j;
-```
-
-Depois de gerar a matriz, imprima todos os seus elementos.
-
-Para a figura, chame a função com:
-
-```typescript
-matriz = gerarMatrizPorDimensoes(6, 6);
-```
+Como variação, crie uma função `gerarMatrizPorDimensoes` que recebe
+`nLinhas` e `nColunas`. Preencha cada posição com `matriz[i][j] = i * 10 + j`.
+Use `gerarMatrizPorDimensoes(6, 6)` para obter a matriz da figura.
 
 ### 10.2 Elementos azuis
 
-Valores esperados:
+Fixe `j = 2` e percorra as linhas para preencher `azuis`.
 
-```text
-2 12 22 32 42 52
-```
-
-Formato esperado:
-
-```typescript
-for (i = 0; i < matriz.length; i++) {
-    console.log(matriz[i][2]);
-}
-```
+O resultado esperado é `[2, 12, 22, 32, 42, 52]`.
 
 ### 10.3 Elementos vermelhos
 
-Valores esperados:
+Fixe a linha `0` e percorra as colunas de `3` a `4` para preencher `vermelhos`.
 
-```text
-3 4
-```
-
-Formato esperado:
-
-```typescript
-for (j = 3; j <= 4; j++) {
-    console.log(matriz[0][j]);
-}
-```
+O resultado esperado é `[3, 4]`.
 
 ### 10.4 Elementos roxos
 
-Valores esperados:
+Percorra as linhas `2` e `4` e as colunas `0`, `2` e `4` para preencher `roxos`
+em ordem de linhas.
 
-```text
-20 22 24 40 42 44
-```
-
-Formato esperado:
-
-```typescript
-for (i = 2; i <= 4; i = i + 2) {
-    for (j = 0; j <= 4; j = j + 2) {
-        console.log(matriz[i][j]);
-    }
-}
-```
+O resultado esperado é `[20, 22, 24, 40, 42, 44]`.
 
 ### 10.5 Elementos verdes
 
-Valores esperados:
+Copie as linhas `4` e `5` e as colunas `4` e `5` para `verdes`, mantendo
+a disposição `2 × 2` do bloco.
 
-```text
-44 45 54 55
-```
+O resultado esperado é `[[44, 45], [54, 55]]`.
 
-Formato esperado:
+O valor `44` pertence tanto à seleção roxa quanto à verde.
 
-```typescript
-for (i = 4; i <= 5; i++) {
-    for (j = 4; j <= 5; j++) {
-        console.log(matriz[i][j]);
-    }
-}
-```
-
-### Observação
-
-O valor `44` aparece em mais de uma seleção. Isso acontece porque a mesma posição da matriz pode fazer parte de mais de um agrupamento visual.
-
-Solução de referência para a seleção por cor:
-
-- `12_exercicio10_indexacao_cores_funcao.ts`
+[Solução de referência](12_exercicio10_indexacao_cores_funcao.ts)
 
 ## 11. Beecrowd 1181 - Linha na Matriz
 
-Resolva o problema `1181 - Linha na Matriz`.
+Dada uma matriz `12 × 12` de números reais, um índice de linha de `0` a `11`
+e uma operação `S` (soma) ou `M` (média), calcule o resultado usando apenas
+os elementos da linha indicada.
 
-Na adaptação didática desta aula, use `prompt` para ler:
+Passe `matriz`, `linha` e `operacao` para a função `calcularLinha`. Fixe
+a linha e percorra suas colunas com `matriz[linha][j]`. Formate o resultado
+com uma casa decimal.
 
-- a linha escolhida;
-- a operação;
-- todos os elementos da matriz em uma única entrada, separando os valores com `split(" ")`.
+Para testar, preencha a matriz por linhas com os números de `1` a `144`.
+Com `linha = 2` e `operacao = "S"`, a saída esperada é `366.0`.
 
-Use `nLinhas = 12` e deduza `nColunas`.
-
-Use a função `gerarMatriz(entrada, nLinhas)` para criar a matriz antes de calcular a soma ou média da linha.
-
-Esse exercício é indicado porque trabalha diretamente com uma linha específica da matriz.
-
-Ideia geral:
-
-1. ler o número da linha;
-2. ler a operação desejada;
-3. ler todos os elementos da matriz;
-4. percorrer apenas a linha escolhida;
-5. calcular soma ou média.
-
-Ponto principal:
-
-```typescript
-matriz[linhaEscolhida][j]
-```
-
-Nesse exercício, a linha fica fixa e a coluna varia.
-
-Solução de referência:
-
-- `08_beecrowd_1181.ts`
+[Solução de referência](08_beecrowd_1181.ts)
 
 ## 12. Beecrowd 1187 - Área Superior
 
-Resolva o problema `1187 - Área Superior`.
+Resolva este desafio depois do 1181.
 
-Na adaptação didática desta aula, use `prompt` para ler:
+Dada uma matriz `12 × 12` de números reais e uma operação `S` (soma) ou
+`M` (média), calcule o resultado usando apenas os elementos estritamente
+acima das diagonais principal e secundária.
 
-- a operação;
-- todos os elementos da matriz em uma única entrada, separando os valores com `split(" ")`.
+Passe `matriz` e `operacao` para a função `calcularAreaSuperior`. Percorra
+a matriz e selecione as posições em que `j > i && j < ultimaColuna - i`.
+Para calcular a média, divida a soma por `nTermos`, a quantidade de posições
+selecionadas. Formate o resultado com uma casa decimal.
 
-Use `nLinhas = 12` e deduza `nColunas`.
+Use a mesma matriz de teste do 1181. Com `operacao = "M"`, a saída esperada
+é `22.5`.
 
-Esse exercício deve ser tratado como desafio.
-
-Ele é mais difícil que o `1181` porque exige selecionar apenas uma região da matriz.
-
-Ideia geral:
-
-1. ler a operação desejada;
-2. ler todos os elementos da matriz;
-3. percorrer todas as posições;
-4. selecionar apenas os elementos da área superior;
-5. calcular soma ou média.
-
-Uma forma de identificar a área superior é observar a relação entre linha e coluna.
-
-Para uma matriz 12x12, os elementos da área superior satisfazem:
-
-```typescript
-j > i && j < 11 - i
-```
-
-Esse exercício reforça que nem todo percurso usa todos os elementos da matriz. Às vezes, o algoritmo percorre a matriz inteira, mas calcula apenas sobre as posições que obedecem a uma condição.
-
-Solução de referência:
-
-- `09_beecrowd_1187.ts`
+[Solução de referência](09_beecrowd_1187.ts)
 
 ## 13. Exercícios complementares resolvidos
 
@@ -490,6 +371,7 @@ A função deve receber duas matrizes e retornar o resultado da multiplicação.
 Use como exemplo:
 
 ```typescript
+// Inicializacao
 a = [
     [1, 2, 3],
     [4, 5, 6]

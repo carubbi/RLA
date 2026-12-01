@@ -5,16 +5,17 @@ let matriz: number[][];
 let i: number;
 let j: number;
 
-// Criacao da matriz
+// Inicializacao
 matriz = [
     [1, 2, 3],
     [4, 5, 6],
     [7, 8, 9]
 ];
 
-// Percurso em ordem por linhas
+// Processamento
 for (i = 0; i < matriz.length; i++) {
     for (j = 0; j < matriz[i].length; j++) {
+        // Saida
         console.log("Linha " + i + ", coluna " + j + ": " + matriz[i][j]);
     }
 }

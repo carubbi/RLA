@@ -2,12 +2,15 @@
 
 // Gera uma matriz em que cada posicao recebe i * 10 + j.
 function gerarMatrizPorDimensoes(nLinhas: number, nColunas: number): number[][] {
+    // Declaracao de variaveis
     let matriz: number[][];
     let i: number;
     let j: number;
 
+    // Inicializacao
     matriz = [];
 
+    // Processamento
     for (i = 0; i < nLinhas; i++) {
         matriz[i] = [];
 
@@ -16,6 +19,7 @@ function gerarMatrizPorDimensoes(nLinhas: number, nColunas: number): number[][] 
         }
     }
 
+    // Saida
     return matriz;
 }
 
@@ -26,7 +30,7 @@ let nColunas: number;
 let i: number;
 let j: number;
 
-// Dimensoes da matriz da figura
+// Inicializacao
 nLinhas = 6;
 nColunas = 6;
 

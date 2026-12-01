@@ -13,20 +13,19 @@ let i: number;
 let j: number;
 let indice: number;
 
-// Quantidade de linhas da matriz
-nLinhas = 2;
-
 // Inicializacao
+nLinhas = 2;
 matriz = [];
 soma = 0;
 quantidade = 0;
 indice = 0;
 
-// Entrada
 entrada = prompt("Digite todos os valores da matriz separados por espaco:"); // exemplo: 8 7 9 6 10 5
+
+// Processamento
 if (entrada !== null) {
     dados = entrada.split(" ");
-    nColunas = parseInt(String(dados.length / nLinhas));
+    nColunas = Math.trunc(dados.length / nLinhas);
 
     for (i = 0; i < nLinhas; i++) {
         matriz[i] = [];
@@ -37,7 +36,6 @@ if (entrada !== null) {
         }
     }
 
-    // Processamento
     for (i = 0; i < matriz.length; i++) {
         for (j = 0; j < matriz[i].length; j++) {
             soma = soma + matriz[i][j];

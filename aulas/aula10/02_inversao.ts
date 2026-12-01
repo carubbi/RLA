@@ -24,7 +24,7 @@ function inverterNoMesmoVetor(arr: number[]): void {
     let i: number;
 
     n = arr.length;
-    meio = parseInt(String(n / 2));
+    meio = Math.trunc(n / 2);
 
     for (i = 0; i < meio; i++) {
         [arr[i], arr[n - 1 - i]] = [arr[n - 1 - i], arr[i]];

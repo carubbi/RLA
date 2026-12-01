@@ -2,12 +2,15 @@
 
 // Retorna a transposta de uma matriz.
 function calcularTransposta(matriz: number[][]): number[][] {
+    // Declaracao de variaveis
     let transposta: number[][];
     let i: number;
     let j: number;
 
+    // Inicializacao
     transposta = [];
 
+    // Processamento
     for (j = 0; j < matriz[0].length; j++) {
         transposta[j] = [];
 
@@ -16,6 +19,7 @@ function calcularTransposta(matriz: number[][]): number[][] {
         }
     }
 
+    // Saida
     return transposta;
 }
 
@@ -25,7 +29,7 @@ let transposta: number[][];
 let i: number;
 let j: number;
 
-// Entrada fixa para estudo
+// Inicializacao
 matriz = [
     [1, 2, 3],
     [4, 5, 6]

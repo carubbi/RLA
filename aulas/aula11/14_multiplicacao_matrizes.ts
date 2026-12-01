@@ -2,14 +2,17 @@
 
 // Multiplica duas matrizes.
 function multiplicarMatrizes(a: number[][], b: number[][]): number[][] {
+    // Declaracao de variaveis
     let resultado: number[][];
     let i: number;
     let j: number;
     let k: number;
     let soma: number;
 
+    // Inicializacao
     resultado = [];
 
+    // Processamento
     for (i = 0; i < a.length; i++) {
         resultado[i] = [];
 
@@ -24,6 +27,7 @@ function multiplicarMatrizes(a: number[][], b: number[][]): number[][] {
         }
     }
 
+    // Saida
     return resultado;
 }
 
@@ -34,7 +38,7 @@ let resultado: number[][];
 let i: number;
 let j: number;
 
-// Entradas fixas para estudo
+// Inicializacao
 a = [
     [1, 2, 3],
     [4, 5, 6]

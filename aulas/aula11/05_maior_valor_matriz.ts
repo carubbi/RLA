@@ -13,18 +13,17 @@ let i: number;
 let j: number;
 let indice: number;
 
-// Quantidade de linhas da matriz
-nLinhas = 3;
-
 // Inicializacao
+nLinhas = 3;
 matriz = [];
 indice = 0;
 
-// Entrada
 entrada = prompt("Digite todos os valores da matriz separados por espaco:"); // exemplo: 12 45 7 89 23 14 5 91 30
+
+// Processamento
 if (entrada !== null) {
     dados = entrada.split(" ");
-    nColunas = parseInt(String(dados.length / nLinhas));
+    nColunas = Math.trunc(dados.length / nLinhas);
 
     for (i = 0; i < nLinhas; i++) {
         matriz[i] = [];
@@ -40,7 +39,6 @@ if (entrada !== null) {
     linhaMaior = 0;
     colunaMaior = 0;
 
-    // Processamento
     for (i = 0; i < matriz.length; i++) {
         for (j = 0; j < matriz[i].length; j++) {
             if (matriz[i][j] > maior) {

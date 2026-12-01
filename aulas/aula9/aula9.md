@@ -312,7 +312,7 @@ if (entrada !== null) {
     console.log(valor);
 
     for (i = 0; i < cedulas.length; i++) {
-        quantidade = parseInt(String(valor / cedulas[i]));
+        quantidade = Math.trunc(valor / cedulas[i]);
         valor = valor % cedulas[i];
 
         console.log(quantidade + " nota(s) de R$ " + cedulas[i] + ",00");

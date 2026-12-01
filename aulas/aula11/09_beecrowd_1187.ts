@@ -1,67 +1,61 @@
-// Aula 11 - Beecrowd 1187 (Area Superior)
+// Aula 11 - Beecrowd 1187 (Área Superior)
 
-// Gera uma matriz a partir de uma entrada textual.
-// A funcao recebe a entrada e a quantidade de linhas.
-function gerarMatriz(entrada: string, nLinhas: number): number[][] {
-    let dados: string[];
-    let matriz: number[][];
-    let nColunas: number;
+function calcularAreaSuperior(matriz: number[][], operacao: "S" | "M"): number {
+    // Declaracao de variaveis
+    let ultimaColuna: number;
+    let soma: number;
+    let nTermos: number;
     let i: number;
     let j: number;
-    let indice: number;
 
-    dados = entrada.split(" ");
-    nColunas = parseInt(String(dados.length / nLinhas));
-    matriz = [];
-    indice = 0;
-
-    for (i = 0; i < nLinhas; i++) {
-        matriz[i] = [];
-
-        for (j = 0; j < nColunas; j++) {
-            matriz[i][j] = parseFloat(dados[indice]);
-            indice++;
-        }
-    }
-
-    return matriz;
-}
-
-// Declaracao de variaveis
-let operacao: string | null;
-let entrada: string | null;
-let matriz: number[][];
-let nLinhas: number;
-let soma: number;
-let media: number;
-let quantidade: number;
-let i: number;
-let j: number;
-
-// Entrada
-operacao = prompt("Digite a operacao S ou M:"); // exemplo: M
-entrada = prompt("Digite todos os valores da matriz separados por espaco:");
-
-// Processamento
-if (operacao !== null && entrada !== null) {
-    nLinhas = 12;
-    matriz = gerarMatriz(entrada, nLinhas);
+    // Inicializacao
+    ultimaColuna = matriz[0].length - 1;
     soma = 0;
-    quantidade = 0;
+    nTermos = 0;
 
+    // Processamento
     for (i = 0; i < matriz.length; i++) {
         for (j = 0; j < matriz[i].length; j++) {
-            if (j > i && j < matriz[i].length - 1 - i) {
-                soma = soma + matriz[i][j];
-                quantidade++;
+            if (j > i && j < ultimaColuna - i) {
+                soma += matriz[i][j];
+                nTermos++;
             }
         }
     }
 
+    // Saida
     if (operacao === "S") {
-        console.log(soma.toFixed(1));
-    } else {
-        media = soma / quantidade;
-        console.log(media.toFixed(1));
+        return soma;
+    }
+
+    return soma / nTermos;
+}
+
+// Exemplo com uma matriz 12 × 12 preenchida de 1 a 144.
+// Declaracao de variaveis
+let ordem: number;
+let matriz: number[][];
+let valor: number;
+let i: number;
+let j: number;
+let resposta: string;
+
+// Inicializacao
+ordem = 12;
+matriz = [];
+valor = 1;
+
+// Processamento
+for (i = 0; i < ordem; i++) {
+    matriz[i] = [];
+
+    for (j = 0; j < ordem; j++) {
+        matriz[i][j] = valor;
+        valor++;
     }
 }
+
+resposta = calcularAreaSuperior(matriz, "M").toFixed(1);
+
+// Saida
+console.log(resposta); // 22.5
