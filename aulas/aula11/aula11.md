@@ -322,21 +322,30 @@ if (encontrado) {
 
 ## 10. Soma por linha ou coluna
 Para somar uma linha, fixamos `i` e variamos `j`. Para somar uma coluna,
-fixamos `j` e variamos `i`.
+fixamos `j` e variamos `i`. Com a matriz da seção anterior, o índice `2`
+seleciona a terceira linha ou a terceira coluna, conforme o índice fixado.
 
 ```typescript
-// Processamento
-for (j = 0; j < matriz[0].length; j++) {
-    somaColuna = 0;
+// Declaracao de variaveis
+let somaLinha: number;
+let somaColuna: number;
 
-    for (i = 0; i < matriz.length; i++) {
-        somaColuna = somaColuna + matriz[i][j];
-    }
+// Soma da linha de índice 2
+i = 2;
+somaLinha = 0;
+for (j = 0; j < matriz[i].length; j++) {
+    somaLinha = somaLinha + matriz[i][j];
+}
 
-    // Saida
-    console.log("Soma da coluna " + j + ": " + somaColuna);
+// Soma da coluna de índice 2
+j = 2;
+somaColuna = 0;
+for (i = 0; i < matriz.length; i++) {
+    somaColuna = somaColuna + matriz[i][j];
 }
 ```
+
+A soma da terceira linha é `126` e a da terceira coluna é `51`.
 
 ## 11. Exercício de indexação por cores
 
